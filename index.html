@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الحاسبات والذكاء الاصطناعي | FCAI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+            </div>
+
+            <nav>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="#">الأقسام</a></li>
+                    <li><a href="#">المحاضرات</a></li>
+                    <li><a href="#" onclick="showAlert()">تواصل معنا</a></li>
+                    <li class="mobile-only"><a href="login.html">بوابة الطالب</a></li>
+                </ul>
+            </nav>
+
+            <a href="login.html" class="login-btn desktop-only">بوابة الطالب</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>مستقبلك يبدأ بـ <span class="highlight">الكود</span></h1>
+            <p>كلية الحاسبات والذكاء الاصطناعي - بوابتك لعالم البرمجة، الأمن السيبراني، وعلوم البيانات.</p>
+
+            <div class="terminal-box">
+                <span id="typing-text"></span><span class="cursor">|</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="departments">
+        <h2 class="section-title">مسارات التخصص</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>CS | علوم الحاسب</h3>
+                <p>خوارزميات، برمجة، وهندسة برمجيات.</p>
+            </div>
+            <div class="card">
+                <h3>IS | نظم المعلومات</h3>
+                <p>قواعد بيانات، تحليل نظم، وإدارة مشاريع.</p>
+            </div>
+            <div class="card">
+                <h3>AI | الذكاء الاصطناعي</h3>
+                <p>تعلم الآلة، روبوتات، ومعالجة بيانات.</p>
+            </div>
+            <div class="card">
+                <h3>IT | الشبكات</h3>
+                <p>أمن سيبراني، سحابية، وإدارة خوادم.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2025 | كلية الحاسبات والذكاء الاصطناعي</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="bg-animation.js"></script>
+
+</body>
+
+</html>

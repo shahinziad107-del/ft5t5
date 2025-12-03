@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الطالب | FCAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+
+    <div class="login-box" style="max-width: 450px;">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">بوابة الطالب</h2>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">تسجيل دخول</button>
+            <button class="tab-btn" onclick="switchTab('signup')">إنشاء حساب</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginSection" class="auth-section">
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>البريد الإلكتروني أو رقم الهاتف</label>
+                    <input type="text" id="loginInput" class="ltr-input" placeholder="example@fcai.edu.eg / 01xxxxxxxxx"
+                        required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" class="ltr-input" placeholder="********" required>
+                </div>
+                <button type="submit" class="submit-btn">دخول</button>
+            </form>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupSection" class="auth-section" style="display: none;">
+            <div class="signup-methods">
+                <button class="method-btn active" onclick="switchSignupMethod('email')">📧 بالبريد</button>
+                <button class="method-btn" onclick="switchSignupMethod('phone')">📱 بالهاتف</button>
+            </div>
+
+            <!-- Email Signup -->
+            <form id="emailSignupForm">
+                <div class="input-group">
+                    <label>الاسم الرباعي</label>
+                    <input type="text" id="regNameEmail" placeholder="الاسم بالكامل" required>
+                </div>
+                <div class="input-group">
+                    <label>البريد الجامعي</label>
+                    <input type="email" id="regEmail" class="ltr-input" placeholder="student@fcai.edu.eg" required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassEmail" class="ltr-input" placeholder="********" required>
+                </div>
+                <button type="submit" class="submit-btn">إنشاء حساب</button>
+            </form>
+
+            <!-- Phone Signup -->
+            <form id="phoneSignupForm" style="display: none;">
+                <div class="input-group">
+                    <label>الاسم الرباعي</label>
+                    <input type="text" id="regNamePhone" placeholder="الاسم بالكامل" required>
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="regPhone" class="ltr-input" placeholder="01xxxxxxxxx" pattern="[0-9]{11}"
+                        required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassPhone" class="ltr-input" placeholder="********" required>
+                </div>
+
+                <div id="otpSection"
+                    style="display: none; margin-top: 15px; border-top: 1px solid #334155; padding-top: 15px;">
+                    <p style="color: var(--accent); font-size: 0.9rem; margin-bottom: 10px;">تم إرسال رمز التحقق
+                        (محاكاة)</p>
+                    <div class="input-group">
+                        <label>رمز التحقق (OTP)</label>
+                        <input type="number" id="otpInput" class="ltr-input" placeholder="xxxx">
+                    </div>
+                    <button type="button" class="submit-btn" onclick="verifyOtpAndRegister()">تأكيد التسجيل</button>
+                </div>
+
+                <button type="button" id="sendOtpBtn" class="submit-btn" onclick="sendOtp()">إرسال رمز التحقق</button>
+            </form>
+        </div>
+
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #64748b;">
+            <a href="index.html" style="color: var(--primary-color);">العودة للرئيسية</a>
+        </p>
+    </div>
+
+    <div id="alertModal" class="custom-modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">تنبيه</h3>
+            <p id="modalMessage">رسالة التنبيه هنا</p>
+            <button class="modal-btn" onclick="closeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <style>
+        /* Inline styles for new Auth UI elements */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            padding: 10px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .signup-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .method-btn {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            transition: 0.3s;
+        }
+
+        .method-btn.active {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+    </style>
+
+    <script src="bg-animation.js"></script>
+    <script>
+        const DB_KEY = 'fcai_students_db';
+        let generatedOtp = null; // For simulation
+
+        // --- UI Switching Logic ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.auth-section').forEach(s => s.style.display = 'none');
+
+            if (tab === 'login') {
+                document.querySelector('.tab-btn:first-child').classList.add('active');
+                document.getElementById('loginSection').style.display = 'block';
+            } else {
+                document.querySelector('.tab-btn:last-child').classList.add('active');
+                document.getElementById('signupSection').style.display = 'block';
+            }
+        }
+
+        function switchSignupMethod(method) {
+            document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+            if (method === 'email') {
+                document.querySelectorAll('.method-btn')[0].classList.add('active');
+                document.getElementById('emailSignupForm').style.display = 'block';
+                document.getElementById('phoneSignupForm').style.display = 'none';
+            } else {
+                document.querySelectorAll('.method-btn')[1].classList.add('active');
+                document.getElementById('emailSignupForm').style.display = 'none';
+                document.getElementById('phoneSignupForm').style.display = 'block';
+            }
+        }
+
+        // --- Helper Functions ---
+        function getStudentsDB() {
+            const data = localStorage.getItem(DB_KEY);
+            if (!data) {
+                const fallbackData = [
+                    { id: "252000", email: "admin@fcai.edu.eg", phone: "00000000000", password: "admin", fullName: "System Admin", level: "Admin", role: "admin" }
+                ];
+                localStorage.setItem(DB_KEY, JSON.stringify(fallbackData));
+                return fallbackData;
+            }
+            return JSON.parse(data);
+        }
+
+        function saveStudent(student) {
+            const db = getStudentsDB();
+            db.push(student);
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+        }
+
+        function showModal(title, message, isSuccess = false) {
+            const modal = document.getElementById('alertModal');
+            const titleElem = document.getElementById('modalTitle');
+            const msgElem = document.getElementById('modalMessage');
+            titleElem.innerText = title;
+            msgElem.innerText = message;
+            titleElem.style.color = isSuccess ? '#22c55e' : '#ef4444';
+            modal.style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('alertModal').style.display = 'none'; }
+
+        // --- Registration Logic ---
+
+        // 1. Email Registration
+        document.getElementById('emailSignupForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('regNameEmail').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPassEmail').value;
+
+            const db = getStudentsDB();
+            if (db.some(s => s.email === email)) {
+                showModal('خطأ', 'هذا البريد الإلكتروني مسجل بالفعل!');
+                return;
+            }
+
+            const newStudent = {
+                id: Math.floor(Math.random() * 1000000).toString(), // Random ID for demo
+                fullName: name,
+                email: email,
+                password: pass,
+                authMethod: 'email',
+                phone: null,
+                level: 'المستوى الأول',
+                joinDate: new Date().toISOString()
+            };
+
+            saveStudent(newStudent);
+            showModal('تم بنجاح', 'تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.', true);
+            setTimeout(() => switchTab('login'), 1500);
+        });
+
+        // 2. Phone Registration (OTP Simulation)
+        function sendOtp() {
+            const phone = document.getElementById('regPhone').value;
+            const name = document.getElementById('regNamePhone').value;
+            const pass = document.getElementById('regPassPhone').value;
+
+            if (!phone || !name || !pass) {
+                showModal('تنبيه', 'يرجى ملء جميع البيانات أولاً.');
+                return;
+            }
+
+            const db = getStudentsDB();
+            if (db.some(s => s.phone === phone)) {
+                showModal('خطأ', 'رقم الهاتف هذا مسجل بالفعل!');
+                return;
+            }
+
+            // Simulate OTP
+            generatedOtp = Math.floor(1000 + Math.random() * 9000);
+            alert(`[نظام المحاكاة]\nرمز التحقق الخاص بك هو: ${generatedOtp}`);
+
+            document.getElementById('sendOtpBtn').style.display = 'none';
+            document.getElementById('otpSection').style.display = 'block';
+        }
+
+        function verifyOtpAndRegister() {
+            const inputOtp = document.getElementById('otpInput').value;
+            if (parseInt(inputOtp) !== generatedOtp) {
+                showModal('خطأ', 'رمز التحقق غير صحيح!');
+                return;
+            }
+
+            const name = document.getElementById('regNamePhone').value;
+            const phone = document.getElementById('regPhone').value;
+            const pass = document.getElementById('regPassPhone').value;
+
+            const newStudent = {
+                id: Math.floor(Math.random() * 1000000).toString(),
+                fullName: name,
+                email: null, // Phone users might not have email initially
+                phone: phone,
+                password: pass,
+                authMethod: 'phone',
+                level: 'المستوى الأول',
+                joinDate: new Date().toISOString()
+            };
+
+            saveStudent(newStudent);
+            showModal('تم بنجاح', 'تم التحقق وإنشاء الحساب بنجاح!', true);
+            setTimeout(() => switchTab('login'), 1500);
+        }
+
+        // --- Login Logic ---
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('loginInput').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+
+            const db = getStudentsDB();
+
+            // Find user by Email OR Phone
+            const user = db.find(u =>
+                (u.email === input || u.phone === input) && u.password === pass
+            );
+
+            if (user) {
+                if (user.isBanned) {
+                    showModal('حساب محظور', 'تم تعطيل هذا الحساب من قبل الإدارة. يرجى مراجعة شؤون الطلاب.');
+                    return;
+                }
+
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showModal('تم بنجاح', 'مرحباً بك! جاري الدخول...', true);
+
+                setTimeout(() => {
+                    if (user.role === 'admin') window.location.href = 'admin.html';
+                    else window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                showModal('خطأ', 'بيانات الدخول غير صحيحة.');
+            }
+        });
+    </script>
+</body>
+
+</html>
